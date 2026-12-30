@@ -213,6 +213,57 @@ html[data-theme="light"] .app-card{background:linear-gradient(150deg,#fff,#f8fbf
 .infra-health-foot span:first-child{font-size:10px;color:var(--text)}
 @media(max-width:520px){.infra-health{padding:14px!important}.infra-health-head{align-items:flex-start}.infra-health-head h3{font-size:14px}.infra-hosts{grid-template-columns:1fr;gap:15px}.infra-host+ .infra-host{padding-top:14px;border-top:1px solid var(--line)}.infra-health-foot{align-items:flex-start;flex-direction:column;gap:5px}}
 
+
+/* UX pass: labeled navigation, clear hierarchy, and touch-first submenus. */
+.layout{grid-template-columns:232px minmax(0,1fr)}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;overflow-x:visible;padding:22px 14px 18px;scrollbar-width:thin}
+.brand{display:flex;justify-content:flex-start;align-items:center;gap:11px;padding:2px 9px 20px}
+.brand-copy{display:grid;gap:1px}.brand-copy b{font-size:13px;letter-spacing:.12em}.brand-copy small{font-size:9px;color:var(--muted);letter-spacing:.12em}
+.nav{display:flex;align-items:stretch;gap:5px;padding-top:17px}
+.nav-group{display:block;width:100%;position:relative}
+.nav-group>a{width:100%;height:auto;min-height:43px;justify-content:flex-start;gap:12px;padding:9px 11px;font-size:12px;font-weight:620;border-radius:10px;color:var(--muted)}
+.nav-text{display:block;line-height:1.25}
+.nav .ico{flex:0 0 21px;width:21px;height:21px}
+.nav-group>a.active{box-shadow:inset 3px 0 0 var(--mint);background:color-mix(in srgb,var(--mint) 9%,var(--panel));color:var(--mint)}
+.nav-group>a:hover{background:var(--panel);color:var(--text)}
+.nav-toggle{display:none}
+.subnav{display:grid;position:static;min-width:0;margin:2px 0 9px 32px;padding:0 0 0 11px;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;gap:2px}
+.subnav a{width:100%;min-height:32px;height:auto;padding:7px 9px;font-size:10px;color:var(--muted);white-space:normal;border-radius:7px;line-height:1.3}
+.subnav a:hover{background:var(--panel);color:var(--mint)}
+.topbar{height:66px}
+.hero{margin-top:17px;padding:25px 29px;border-radius:15px}
+.hero h1{font-size:clamp(27px,3vw,36px)}
+.section{padding-top:25px}
+.section-head{margin-bottom:15px}
+.grid{gap:13px}
+.grid>.card{min-height:132px;padding:16px}
+.metric-value{font-size:24px}
+.card{border-radius:12px}
+.grid>.card:hover,.two>.card:hover,.router-grid>.card:hover,.app-card:hover,.monitor-card:hover{transform:translateY(-1px)}
+@media(max-width:1050px){.layout{grid-template-columns:210px minmax(0,1fr)}aside{padding-left:11px;padding-right:11px}main{padding-left:22px;padding-right:22px}}
+@media(max-width:760px){
+ .layout{grid-template-columns:1fr}
+ aside{position:sticky;top:0;height:auto;overflow:visible;padding:7px 10px 8px;border-right:0;border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+ .brand{display:none}
+ .nav{display:flex;flex-direction:row;align-items:stretch;justify-content:space-between;gap:4px;max-width:none;padding:0}
+ .nav-group{width:auto;min-width:0;flex:1;display:flex;justify-content:center}
+ .nav-group>a{width:100%;min-height:44px;height:44px;padding:0;justify-content:center;gap:0;font-size:0;border-radius:10px}
+ .nav-text{display:none}
+ .nav .ico{width:21px;height:21px;flex:0 0 21px}
+ .nav-group>a.active{box-shadow:inset 0 -2px 0 var(--mint)}
+ .nav-toggle{display:grid;place-items:center;position:absolute;right:2px;bottom:0;width:17px;height:16px;padding:0;border:0;border-radius:5px;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--muted);font-size:12px;line-height:1;cursor:pointer}
+ .nav-group.open .nav-toggle{color:var(--mint);transform:rotate(180deg)}
+ .subnav{display:none;position:fixed;top:112px;left:12px;right:12px;z-index:80;max-height:calc(100dvh - 128px);overflow:auto;margin:0;padding:10px;border:1px solid var(--line-strong);border-radius:13px;background:var(--panel);box-shadow:0 18px 44px rgba(0,0,0,.32);grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .nav-group.open>.subnav{display:grid}
+ .subnav a{min-height:40px;padding:10px 11px;border:1px solid var(--line);background:var(--surface-raised);font-size:11px}
+ main{padding:0 16px 34px}
+ .topbar{top:58px;height:50px}
+ .hero{margin-top:14px;padding:21px 20px}
+ .section{padding-top:22px}
+}
+@media(max-width:380px){.nav{gap:2px}.nav-group>a{height:42px;min-height:42px}.nav .ico,.nav .ico svg{width:19px;height:19px}.nav-toggle{right:0;width:15px;height:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -222,10 +273,13 @@ html[data-theme="light"] .app-card{background:linear-gradient(150deg,#fff,#f8fbf
  <nav class="nav" aria-label="Navigasi dashboard">
   <div class="nav-group"><a class="active" href="#overview" aria-label="Overview" title="Overview" data-tooltip="Overview"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-text">Overview</span></a></div>
   <div class="nav-group"><a href="#debian" aria-label="Debian Server" title="Debian Server" data-tooltip="Debian Server"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg></span><span class="nav-text">Debian Server</span></a>
+   <button class="nav-toggle" type="button" aria-label="Buka submenu Debian Server" aria-expanded="false"><span aria-hidden="true">⌄</span></button>
    <div class="subnav" aria-label="Debian Server submenu"><a href="#system-monitor">System Monitor</a><a href="#services">Services</a><a href="#file-manager">File Manager</a><a href="#docker">Docker</a><a href="#terminal">Terminal</a><a href="#ai-automation">AI &amp; Automation</a></div></div>
   <div class="nav-group"><a href="#openwrt" aria-label="OpenWrt Router" title="OpenWrt Router" data-tooltip="OpenWrt Router"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17.5h16M6 17.5V14h12v3.5M8 14V9m8 5V9M5 7.5a10 10 0 0 1 14 0M8 10a6 6 0 0 1 8 0"/><circle cx="12" cy="18.5" r=".7"/></svg></span><span class="nav-text">OpenWrt Router</span></a>
+   <button class="nav-toggle" type="button" aria-label="Buka submenu OpenWrt" aria-expanded="false"><span aria-hidden="true">⌄</span></button>
    <div class="subnav" aria-label="OpenWrt submenu"><a href="#router-status">Router Status</a><a href="#network">Network</a><a href="#wifi">Wi-Fi</a><a href="#firewall">Firewall</a><a href="#vpn">VPN</a></div></div>
   <div class="nav-group"><a href="#applications" aria-label="Applications" title="Applications" data-tooltip="Applications"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="8" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-text">Applications</span></a>
+   <button class="nav-toggle" type="button" aria-label="Buka submenu Applications" aria-expanded="false"><span aria-hidden="true">⌄</span></button>
    <div class="subnav" aria-label="Applications submenu"><a href="https://debianx200ma.tailb030a9.ts.net:8443/" target="_blank" rel="noopener noreferrer">Remote Device ↗</a><a href="#dot-mcp">dot-mcp</a><a href="#apps-debian">Debian Apps</a><a href="#apps-openwrt">Router Apps</a></div></div>
   <div class="nav-group"><a href="#monitoring" aria-label="Monitoring" title="Monitoring" data-tooltip="Monitoring"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19V5m0 14h18M6 15l4-4 3 2 5-7"/><path d="M15 6h3v3"/></svg></span><span class="nav-text">Monitoring</span></a></div>
   <div class="nav-group"><a href="#settings" aria-label="Settings" title="Settings" data-tooltip="Settings"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.1h-2.6v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.4v-2.6h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.1H15v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1v2.6h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="nav-text">Settings</span></a></div>
@@ -410,6 +464,10 @@ document.getElementById('api-login-form').addEventListener('submit',async e=>{e.
 logoutButton.addEventListener('click',async()=>{try{await apiRequest('/api/auth/logout',{method:'POST',body:'{}'});}catch{}sessionStorage.removeItem(tokenKey);passwordInput.style.display='';submitButton.style.display='';logoutButton.style.display='none';document.getElementById('api-login-form').classList.remove('is-authenticated');document.getElementById('api-instructions').textContent='Masuk menggunakan kata sandi admin. Token akses hanya disimpan sementara di sesi browser.';setApiState('Disconnected');renderSettingsAuth();apiMessage.textContent='Sesi telah diakhiri.';document.getElementById('debian-main-status').textContent='Menunggu autentikasi';document.getElementById('debian-main-status').className='status pending';});
 initializeApi();
 setInterval(async()=>{if(!sessionStorage.getItem(tokenKey))return;try{await refreshDebian();setApiState('Connected',true);}catch(e){sessionStorage.removeItem(tokenKey);passwordInput.style.display='';submitButton.style.display='';logoutButton.style.display='none';document.getElementById('api-login-form').classList.remove('is-authenticated');document.getElementById('api-instructions').textContent='Masuk menggunakan kata sandi admin. Token akses hanya disimpan sementara di sesi browser.';setApiState('Session expired');renderSettingsAuth();apiMessage.textContent='Sesi berakhir. Masuk kembali untuk memperbarui data.';}},30000);
+// Explicit submenu controls for touch and keyboard navigation.
+document.querySelectorAll('.nav-group').forEach(group=>{const toggle=group.querySelector('.nav-toggle');if(!toggle)return;toggle.addEventListener('click',()=>{const opening=!group.classList.contains('open');document.querySelectorAll('.nav-group.open').forEach(other=>{other.classList.remove('open');const b=other.querySelector('.nav-toggle');if(b)b.setAttribute('aria-expanded','false');});if(opening){group.classList.add('open');toggle.setAttribute('aria-expanded','true');}});group.querySelectorAll('.subnav a').forEach(link=>link.addEventListener('click',()=>{group.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));});
+document.addEventListener('click',event=>{if(event.target.closest('.nav-group'))return;document.querySelectorAll('.nav-group.open').forEach(group=>{group.classList.remove('open');const b=group.querySelector('.nav-toggle');if(b)b.setAttribute('aria-expanded','false');});});
+document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;document.querySelectorAll('.nav-group.open').forEach(group=>{group.classList.remove('open');const b=group.querySelector('.nav-toggle');if(b){b.setAttribute('aria-expanded','false');b.focus();}});});
 // Workspace navigation: show one primary page at a time while preserving
 // existing module markup, DOM ids, API bindings and controls.
 const workspaceMain=document.querySelector('main');
