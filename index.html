@@ -247,13 +247,13 @@ aside{position:sticky;top:0;height:100vh;overflow-y:auto;overflow-x:visible;padd
  .brand{display:none}
  .nav{display:flex;flex-direction:row;align-items:stretch;justify-content:space-between;gap:4px;max-width:none;padding:0}
  .nav-group{width:auto;min-width:0;flex:1;display:flex;justify-content:center}
- .nav-group>a{width:100%;min-height:44px;height:44px;padding:0;justify-content:center;gap:0;font-size:0;border-radius:10px}
- .nav-text{display:none}
+ .nav-group>a{width:100%;min-height:58px;height:58px;padding:6px 2px 5px;display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:0;border-radius:10px}
+ .nav-text{display:block;max-width:100%;font-size:8px;line-height:1.1;text-align:center;white-space:normal;color:inherit}
  .nav .ico{width:21px;height:21px;flex:0 0 21px}
  .nav-group>a.active{box-shadow:inset 0 -2px 0 var(--mint)}
  .nav-toggle{display:grid;place-items:center;position:absolute;right:2px;bottom:0;width:17px;height:16px;padding:0;border:0;border-radius:5px;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--muted);font-size:12px;line-height:1;cursor:pointer}
  .nav-group.open .nav-toggle{color:var(--mint);transform:rotate(180deg)}
- .subnav{display:none;position:fixed;top:112px;left:12px;right:12px;z-index:80;max-height:calc(100dvh - 128px);overflow:auto;margin:0;padding:10px;border:1px solid var(--line-strong);border-radius:13px;background:var(--panel);box-shadow:0 18px 44px rgba(0,0,0,.32);grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .subnav{display:none;position:fixed;top:126px;left:12px;right:12px;z-index:80;max-height:calc(100dvh - 128px);overflow:auto;margin:0;padding:10px;border:1px solid var(--line-strong);border-radius:13px;background:var(--panel);box-shadow:0 18px 44px rgba(0,0,0,.32);grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
  .nav-group.open>.subnav{display:grid}
  .subnav a{min-height:40px;padding:10px 11px;border:1px solid var(--line);background:var(--surface-raised);font-size:11px}
  main{padding:0 16px 34px}
@@ -261,7 +261,7 @@ aside{position:sticky;top:0;height:100vh;overflow-y:auto;overflow-x:visible;padd
  .hero{margin-top:14px;padding:21px 20px}
  .section{padding-top:22px}
 }
-@media(max-width:380px){.nav{gap:2px}.nav-group>a{height:42px;min-height:42px}.nav .ico,.nav .ico svg{width:19px;height:19px}.nav-toggle{right:0;width:15px;height:14px}}
+@media(max-width:380px){.nav{gap:2px}.nav-group>a{height:54px;min-height:54px}.nav .ico,.nav .ico svg{width:19px;height:19px}.nav-toggle{right:0;width:15px;height:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 </style>
