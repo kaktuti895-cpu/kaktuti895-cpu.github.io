@@ -290,6 +290,17 @@ html[data-theme="light"] .fleet-panel{background:linear-gradient(120deg,#fff,#f7
 @media(max-width:760px){.fleet-panel{padding:15px}.fleet-heading h3{font-size:14px}.fleet-heading .hint{max-width:42ch}.fleet-table th,.fleet-table td{padding:10px 11px}}
 @media(max-width:480px){.fleet-heading{flex-direction:column;gap:8px}.fleet-foot{flex-direction:column;gap:3px}}
 
+
+/* Overview launchpad: remove dashboard-card chrome; keep actions as a quiet command rail. */
+.ops-launchpad{gap:0;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ops-launchpad>.card{min-height:126px;padding:15px 18px 13px 0;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;transform:none!important;overflow:visible}
+.ops-launchpad>.card:not(:first-child){padding-left:18px}.ops-launchpad>.card:last-child{border-right:0}.ops-launchpad>.card:after{display:none}
+.ops-launchpad .card-top{justify-content:space-between}.ops-launchpad .symbol{width:27px;height:27px;background:transparent;border:0;color:var(--mint);font-size:16px}
+.ops-launchpad .metric-value{font-size:18px;line-height:1.25;margin:9px 0 4px}.ops-launchpad .metric-sub{font-size:10px}.ops-launchpad .overview-link{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);color:var(--mint);font-size:10px;font-weight:750;letter-spacing:.02em}.ops-launchpad .overview-link span{font-size:15px;transition:transform .16s ease}.ops-launchpad .overview-link:hover span{transform:translateX(3px)}
+html[data-theme="light"] .ops-launchpad>.card{background:transparent;box-shadow:none}
+@media(max-width:760px){.ops-launchpad{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-launchpad>.card{min-height:116px;padding:13px 14px 12px 0;border-bottom:1px solid var(--line)}.ops-launchpad>.card:not(:first-child){padding-left:14px}.ops-launchpad>.card:nth-child(2){border-right:0}.ops-launchpad>.card:nth-child(3),.ops-launchpad>.card:nth-child(4){border-bottom:0}}
+@media(max-width:480px){.ops-launchpad>.card{min-height:110px;padding-right:9px}.ops-launchpad>.card:not(:first-child){padding-left:9px}.ops-launchpad .metric-value{font-size:16px}.ops-launchpad .metric-label{font-size:10px}.ops-launchpad .overview-link{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -315,8 +326,8 @@ html[data-theme="light"] .fleet-panel{background:linear-gradient(120deg,#fff,#f7
 <main>
  <div class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<strong id="crumb-current">Overview</strong></div><div class="top-right"><span class="local-pill">● Control Center</span><span class="avatar">PT</span></div></div>
  <section class="hero" id="overview"><div class="eyebrow">Infrastructure workspace</div><h1>PATTAR Control Center</h1><p>Satu dashboard untuk mengelola server Debian, router OpenWrt, aplikasi, dan pemantauan infrastruktur.</p></section>
- <section class="section"><div class="section-head"><h2>Overview</h2><span class="hint">Ringkasan modul kontrol</span></div>
-  <div class="grid">
+ <section class="section"><div class="section-head"><h2>Control surfaces</h2><span class="hint">Akses cepat ke node dan operasi</span></div>
+  <div class="grid ops-launchpad">
    <article class="card"><div class="card-top"><span class="metric-label">Debian Server</span><span class="symbol">▣</span></div><div class="metric-value" id="debian-main-value">Debian</div><div class="status pending" id="debian-main-status">Menunggu autentikasi</div><div class="metric-sub" id="debian-main-sub">debianx200ma</div><a class="overview-link" href="#debian">Buka server <span aria-hidden="true">→</span></a></article>
    <article class="card"><div class="card-top"><span class="metric-label">OpenWrt Router</span><span class="symbol">⌁</span></div><div class="metric-value">OpenWrt</div><div class="status pending" id="overview-openwrt-status">Login diperlukan untuk data live</div><div class="metric-sub">x86-wrtX</div><a class="overview-link" href="#openwrt">Buka router <span aria-hidden="true">→</span></a></article>
    <article class="card"><div class="card-top"><span class="metric-label">Applications</span><span class="symbol">▧</span></div><div class="metric-value">ws-scrcpy</div><div class="status ready">Akses aplikasi tersedia</div><div class="metric-sub">Remote Device</div><a class="overview-link" href="#applications">Lihat aplikasi <span aria-hidden="true">→</span></a></article>
