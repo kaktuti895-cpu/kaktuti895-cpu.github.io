@@ -37,6 +37,78 @@ html[data-theme="light"] .service,html[data-theme="light"] .detail-row{backgroun
 @media(max-width:760px){.section{padding-top:19px}.section h2{font-size:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>.card{min-height:130px;padding:13px}.metric-value{font-size:21px}.service-list{grid-template-columns:1fr 1fr}.router-grid{grid-template-columns:1fr 1fr}.detail-list{grid-template-columns:1fr 1fr}.apps{grid-template-columns:1fr 1fr}.monitor-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.service-list{grid-template-columns:1fr}.router-grid,.detail-list,.monitor-grid{grid-template-columns:1fr}.apps{grid-template-columns:1fr 1fr}.api-panel{grid-template-columns:1fr}.grid>.card{min-height:124px}.metric-value{font-size:19px}.service{min-height:64px}}
 
+
+/* Consistent subpanel system: aligned headers, predictable grids and restrained surfaces. */
+.section-head{align-items:center;padding:0 0 11px;border-bottom:1px solid var(--line);margin:0 0 16px}
+.section-head h2{font-size:19px;line-height:1.25;font-weight:760;letter-spacing:-.035em}
+.section-head h3{font-size:13px;line-height:1.35;font-weight:720;letter-spacing:-.015em;margin:0}
+.section-head>.hint{font-size:10px;text-align:right;line-height:1.4}
+.section>.two,.section>.router-grid,.section>.apps,.section>.monitor-grid{align-items:stretch}
+.two{gap:16px}.two>.card{min-width:0;height:100%;padding:18px}
+.two>.card>.card-top,.router-grid>.card>.card-top,.monitor-card>.card-top{min-height:36px;align-items:center}
+.two>.card>.card-top b,.router-grid>.card>.card-top b,.monitor-card>.card-top b{font-size:13px;font-weight:720;line-height:1.35}
+.two>.card>.hint{font-size:10px;line-height:1.55;margin:9px 0 14px;max-width:62ch}
+#debian .service-list,#debian-live-details .service-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+#debian .service,#debian-live-details .service{min-width:0;min-height:76px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;justify-content:initial;column-gap:9px;row-gap:3px}
+#debian .service:before,#debian-live-details .service:before{grid-column:1;grid-row:1/3;width:30px;height:30px;font-size:14px;border-radius:9px}
+#debian .service>div,#debian-live-details .service>div{grid-column:2;grid-row:1;min-width:0}
+#debian .service>.status,#debian-live-details .service>.status,#debian-live-details .service>.service-action{grid-column:2;grid-row:2;justify-self:start;margin:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:9px;line-height:1.3}
+#debian .service-name,#debian-live-details .service-name{font-size:11px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+#debian .service-desc,#debian-live-details .service-desc{font-size:9px;line-height:1.35;margin-top:3px;overflow-wrap:anywhere}
+#debian-live-details>.service-list{margin-bottom:12px}
+#debian-live-details>#api-sampled-at{margin-top:12px;line-height:1.45}
+.router-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.router-grid>.card{min-width:0;min-height:100%;padding:18px;display:flex;flex-direction:column;overflow:hidden}
+.router-grid>.card>.card-top{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;justify-content:initial;align-items:center}
+.router-grid>.card>.card-top:before{grid-column:1;grid-row:1;width:34px;height:34px;margin:0;border-radius:10px}
+.router-grid>.card>.card-top>b{grid-column:2;grid-row:1;min-width:0}
+.router-grid>.card>.card-top>.status{grid-column:3;grid-row:1;margin:0;white-space:nowrap;font-size:9px}
+.router-grid>.card>.hint{font-size:10px;line-height:1.5;margin:10px 0 4px;min-height:30px}
+.router-grid .detail-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;align-content:start}
+.router-grid .detail-row{min-width:0;min-height:68px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px}
+.router-grid .detail-label{font-size:9px;line-height:1.25;letter-spacing:.045em;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+.router-grid .detail-value{font-size:12px;line-height:1.35;font-weight:720;text-align:left;overflow-wrap:anywhere;word-break:break-word}
+.router-grid .detail-empty{grid-column:1/-1;min-height:82px;padding:13px;border:1px dashed var(--line);border-radius:10px;line-height:1.5}
+.apps{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:stretch}
+.app-card{min-width:0;min-height:205px;height:100%;padding:17px;display:flex;flex-direction:column;gap:0;border-radius:12px}
+.app-card>.card-top{width:100%;min-height:42px}
+.app-card>.card-top .symbol{flex:0 0 40px;width:40px;height:40px}
+.app-card>b{display:block;font-size:12px;line-height:1.4;margin:13px 0 0;overflow-wrap:anywhere}
+.app-card p{font-size:10px;line-height:1.55;margin:7px 0 13px;color:var(--muted);overflow-wrap:anywhere}
+.app-card .open,.app-card>.setting-button{align-self:flex-start;margin-top:auto;font-size:10px;line-height:1.4}
+.app-card>.monitor-logs{width:100%;max-height:105px;flex:0 0 auto;margin-top:10px;font-size:9px}
+#applications>.section-head[style]{margin-top:25px!important}
+.monitor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:stretch}
+.monitor-card{min-width:0;min-height:235px;padding:17px;display:flex;flex-direction:column}
+.monitor-card>.card-top b{font-size:12px}
+.monitor-card .monitor-value{font-size:23px;line-height:1.1;font-weight:760}
+.monitor-card canvas{width:100%;height:150px;max-height:150px;object-fit:fill;margin:14px 0 9px}
+.monitor-card>.hint{font-size:10px;line-height:1.4;margin-top:auto}
+#monitoring>.card>.service-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+#monitoring>.card>.service-list .service{min-width:0;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);display:flex;align-items:center;gap:10px}
+#monitoring>.card>.service-list .service>div{min-width:0}
+#monitoring>.card>.service-list .service-name{font-size:10px;line-height:1.35}
+#monitoring>.card>.service-list .service-desc{font-size:9px;line-height:1.35}
+#monitoring .two{gap:15px;align-items:stretch}
+#monitoring .two>.card{min-width:0}
+#monitoring .two .service-list .service{padding:10px 0}
+#monitoring .monitor-logs{font-size:9px;line-height:1.5;max-height:220px}
+#settings>.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#settings>.two>.card{padding:18px}
+#settings .setting-label{font-size:10px;font-weight:650;margin:14px 0 6px}
+#settings .setting-control{min-height:42px;font-size:11px}
+#settings .setting-actions{gap:9px}
+#settings .setting-button{min-height:36px;padding:8px 13px}
+.api-panel{grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:22px;padding:19px}
+.api-panel>.api-metrics{align-self:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.api-panel .api-metric{min-width:0;min-height:76px;padding:13px}
+.api-panel .api-metric b{font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+.grid>.card:after{opacity:.45}
+html[data-theme="light"] #debian .service,html[data-theme="light"] #debian-live-details .service,html[data-theme="light"] .router-grid .detail-row,html[data-theme="light"] #monitoring>.card>.service-list .service{background:#f7fafb}
+@media(max-width:1050px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}.router-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.section-head{align-items:flex-start}.section-head>.hint{max-width:48%;font-size:9px}.two,#settings>.two{grid-template-columns:1fr}.router-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.apps{grid-template-columns:repeat(2,minmax(0,1fr))}.monitor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.api-panel{grid-template-columns:1fr}.api-panel>.api-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}#debian .service-list,#debian-live-details .service-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.section-head{gap:8px}.section-head h2{font-size:17px}.section-head>.hint{max-width:45%;font-size:8px}.router-grid,.monitor-grid{grid-template-columns:1fr}.apps{grid-template-columns:1fr}.router-grid>.card{min-height:0}.router-grid>.card>.hint{min-height:0}.router-grid .detail-list{grid-template-columns:repeat(2,minmax(0,1fr))}#debian .service-list,#debian-live-details .service-list,#monitoring>.card>.service-list{grid-template-columns:1fr}.monitor-card{min-height:220px}.api-panel>.api-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding-left:14px;padding-right:14px}}
+
 </style>
 </head>
 <body>
